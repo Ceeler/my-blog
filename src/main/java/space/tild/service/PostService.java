@@ -75,6 +75,7 @@ public class PostService {
     }
 
     public PostEditDto getPostToEdit(int postId) {
+        // Возврашаю список, что-бы использовать маппер
         List<Post> post = postRepository.getPostWithTag(postId);
         if (post.isEmpty()) {
             throw new NotFoundException("Post with id " + postId + " not found");
@@ -151,7 +152,6 @@ public class PostService {
                 .forEachRemaining(allTags::add);
 
         postRepository.addPostTags(post.getId(), allTags);
-        return;
     }
 
     private String processImage(MultipartFile image) {

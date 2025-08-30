@@ -25,7 +25,7 @@ CREATE TABLE blog.post_tags (
     post_id INTEGER NOT NULL,
     tag_id INTEGER NOT NULL,
     PRIMARY KEY (post_id, tag_id),
-    FOREIGN KEY (post_id) REFERENCES blog.post(post_id) ON DELETE CASCADE ,
+    FOREIGN KEY (post_id) REFERENCES blog.post(post_id) ON DELETE CASCADE,
     FOREIGN KEY (tag_id) REFERENCES blog.tag(tag_id) ON DELETE RESTRICT
 );
 

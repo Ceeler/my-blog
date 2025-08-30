@@ -2,7 +2,6 @@ package space.tild.repository.post;
 
 import space.tild.entity.Tag;
 
-import java.util.List;
 import java.util.Set;
 
 public interface PostTagsRepository {

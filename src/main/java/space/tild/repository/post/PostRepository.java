@@ -8,7 +8,6 @@ import space.tild.entity.post.Post;
 import space.tild.entity.post.PostAndTagsResultSetExtractor;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface PostRepository extends CrudRepository<Post, Integer>, PostTagsRepository {
 
@@ -38,8 +37,8 @@ public interface PostRepository extends CrudRepository<Post, Integer>, PostTagsR
             FROM blog.post p
             LEFT JOIN blog.post_tags pt ON p.post_id=pt.post_id
             LEFT JOIN blog.tag t ON t.tag_id=pt.tag_id
-            WHERE (:search = '' OR
-                   LOWER(:search) LIKE LOWER(t.tag));
+            WHERE :search = '' OR
+                  (LOWER(t.tag)  LIKE LOWER(:search) || '%');
             """)
     Integer getTotalPostsSizeByTagSearch(@Param("search") String search);
 

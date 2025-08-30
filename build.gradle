@@ -12,7 +12,7 @@ repositories {
 
 dependencies {
     // Spring
-    implementation 'org.springframework:spring-webmvc:6.2.1'
+    implementation 'org.springframework:spring-webmvc:6.2.10'
     implementation 'org.springframework.data:spring-data-jdbc:3.5.1'
 
     // Thymeleaf
@@ -32,8 +32,15 @@ dependencies {
 
     compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
 
-    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.springframework:spring-test:6.2.9'
+    testImplementation 'org.mockito:mockito-core:5.18.0'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+    testImplementation platform('org.junit:junit-bom:5.13.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    testImplementation 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
 }
 
 test {

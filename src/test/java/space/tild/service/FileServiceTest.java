@@ -1,14 +1,8 @@
 package space.tild.service;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import space.tild.entity.post.Post;
 import space.tild.exception.NotFoundException;
 import space.tild.repository.post.PostRepository;
@@ -22,12 +16,12 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
-public class FileServiceTest {
+public class FileServiceTest extends ServiceBaseTest {
 
-    @MockitoBean
+    @Autowired
     private FileStorage fileStorage;
 
-    @MockitoBean
+    @Autowired
     private PostRepository postRepository;
 
     @Autowired

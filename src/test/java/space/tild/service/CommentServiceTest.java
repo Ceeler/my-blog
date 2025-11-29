@@ -5,12 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import space.tild.entity.Comment;
 import space.tild.exception.NotFoundException;
 import space.tild.exception.WrongParamsException;
-import space.tild.repository.CommentRepository;
-import space.tild.repository.post.PostRepository;
 
 import java.util.Optional;
 
@@ -18,13 +15,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
-public class CommentServiceTest {
-
-    @MockitoBean
-    CommentRepository commentRepository;
-
-    @MockitoBean
-    PostRepository postRepository;
+public class CommentServiceTest extends ServiceBaseTest {
 
     @Autowired
     CommentService commentService;

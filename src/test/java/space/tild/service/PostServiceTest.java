@@ -2,13 +2,8 @@ package space.tild.service;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import space.tild.entity.Comment;
 import space.tild.entity.Tag;
 import space.tild.entity.post.Post;
@@ -26,15 +21,15 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
-public class PostServiceTest {
+public class PostServiceTest extends ServiceBaseTest {
 
-    @MockitoBean
+    @Autowired
     private PostRepository postRepository;
 
-    @MockitoBean
+    @Autowired
     private CommentRepository commentRepository;
 
-    @MockitoBean
+    @Autowired
     private TagRepository tagRepository;
 
     @Autowired

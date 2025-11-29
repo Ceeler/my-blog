@@ -1,37 +1,40 @@
-package service;
+package space.tild.service;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import space.tild.entity.Comment;
 import space.tild.entity.Tag;
 import space.tild.entity.post.Post;
 import space.tild.exception.NotFoundException;
+import space.tild.exception.WrongParamsException;
 import space.tild.repository.CommentRepository;
 import space.tild.repository.TagRepository;
 import space.tild.repository.post.PostRepository;
-import space.tild.service.PostService;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = ServiceConfig.class)
+@SpringBootTest
 public class PostServiceTest {
 
-    @Autowired
+    @MockitoBean
     private PostRepository postRepository;
 
-    @Autowired
+    @MockitoBean
     private CommentRepository commentRepository;
 
-    @Autowired
+    @MockitoBean
     private TagRepository tagRepository;
 
     @Autowired
@@ -41,16 +44,17 @@ public class PostServiceTest {
 
     @BeforeEach
     void setUp() {
-        Mockito.reset(postRepository, commentRepository, tagRepository);
         post = new Post(1, "New test","/images/uuid.png", "I don't want to do it",
                 0, Set.of(new Tag(1, "New")));
     }
 
+    @Test
     void getPostPreviewWithWrongPostParams_thenThrowWrongParams() {
         var e = assertThrows(
-                NotFoundException.class,
+                WrongParamsException.class,
                 () -> postService.getPostsPreview(0, 0,null)
         );
+
         assertEquals("Page size and page number can't be less then 1", e.getMessage());
     }
 
@@ -92,33 +96,26 @@ public class PostServiceTest {
 
     @Test
     void getPostWithWrongId_throwNotFound() {
+        when(postRepository.findById(anyInt())).thenReturn(Optional.empty());
 
+        var e = assertThrows(
+                NotFoundException.class,
+                () -> postService.getPost(-1)
+        );
+
+        assertEquals("Post with id -1 not found", e.getMessage());
     }
 
     @Test
     void getPost_returnPostAndComments() {
+        when(postRepository.findById(anyInt())).thenReturn(Optional.of(post));
+        when(commentRepository.findAllByPostId(anyInt())).thenReturn(List.of(new Comment(1, 1, "New comment")));
 
+        var result = postService.getPost(1);
+
+        assertEquals(1, result.getId(), "Нужный пост вернулся");
+        assertEquals(1, result.getTags().size(), "Есть тег");
+        assertEquals(1, result.getComments().size(), "Есть коммент");
     }
-
-    @Test
-    void deletePostWithWrongId_throwNotFound() {
-
-    }
-
-    @Test
-    void deletePost() {
-
-    }
-
-    @Test
-    void getPostToEditWithWrongId_throwNotFound() {
-
-    }
-
-    @Test
-    void getPostToEdit_returnPostAndTags() {
-
-    }
-
 
 }

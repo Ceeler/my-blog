@@ -20,5 +20,6 @@ public class Comment {
     @Column("post_id")
     private Integer postId;
 
+    @Column("text")
     private String text;
 }

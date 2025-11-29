@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:myblog;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;
+
+  sql:
+    init:
+      schema-locations: classpath:schema.sql

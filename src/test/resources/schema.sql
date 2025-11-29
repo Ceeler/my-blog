@@ -5,7 +5,7 @@ CREATE TABLE blog.post (
     post_id SERIAL PRIMARY KEY,
     title VARCHAR(128) NOT NULL,
     img_path VARCHAR,
-    text VARCHAR NOT NULL,
+    "text" VARCHAR NOT NULL,
     likes INTEGER DEFAULT 0
 );
 
@@ -28,5 +28,3 @@ CREATE TABLE blog.post_tags (
     FOREIGN KEY (post_id) REFERENCES blog.post(post_id) ON DELETE CASCADE,
     FOREIGN KEY (tag_id) REFERENCES blog.tag(tag_id) ON DELETE RESTRICT
 );
-
-CREATE INDEX tag_prefix_idx ON blog.tag(LOWER(tag) varchar_pattern_ops);

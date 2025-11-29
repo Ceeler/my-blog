@@ -23,13 +23,16 @@ public class Post {
     @Column("post_id")
     private Integer id;
 
+    @Column("title")
     private String title;
 
     @Column("img_path")
     private String img;
 
+    @Column("text")
     private String text;
 
+    @Column("likes")
     private int likes;
 
     @Transient

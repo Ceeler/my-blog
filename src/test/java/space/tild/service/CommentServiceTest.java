@@ -1,43 +1,33 @@
-package service;
+package space.tild.service;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import space.tild.entity.Comment;
 import space.tild.exception.NotFoundException;
 import space.tild.exception.WrongParamsException;
 import space.tild.repository.CommentRepository;
 import space.tild.repository.post.PostRepository;
-import space.tild.service.CommentService;
 
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = ServiceConfig.class)
+@SpringBootTest
 public class CommentServiceTest {
 
-    @Autowired
+    @MockitoBean
     CommentRepository commentRepository;
 
-    @Autowired
+    @MockitoBean
     PostRepository postRepository;
 
     @Autowired
     CommentService commentService;
-
-    @BeforeEach
-    void setUp() {
-        Mockito.reset(commentRepository, postRepository);
-    }
 
     @Test
     void addCommentWithWrongPostId_thenThrowNotFoundException() {

@@ -1,16 +1,17 @@
-package service;
+package space.tild.service;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import space.tild.entity.post.Post;
 import space.tild.exception.NotFoundException;
 import space.tild.repository.post.PostRepository;
-import space.tild.service.FileService;
 import space.tild.storage.FileStorage;
 
 import java.util.Collections;
@@ -20,23 +21,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = ServiceConfig.class)
+@SpringBootTest
 public class FileServiceTest {
 
-    @Autowired
+    @MockitoBean
     private FileStorage fileStorage;
 
-    @Autowired
+    @MockitoBean
     private PostRepository postRepository;
 
     @Autowired
     private FileService fileService;
-
-    @BeforeEach
-    void setUp() {
-        Mockito.reset(fileStorage, postRepository);
-    }
 
     @Test
     void getPostImageWithWrongPost_thenThrowNotFound() {

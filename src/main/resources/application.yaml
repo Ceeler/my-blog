@@ -5,5 +5,10 @@ spring:
     username: ceeler
     url: jdbc:postgresql://localhost:5432/myblog
 
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
 storage:
   rootDir: images
